@@ -1,0 +1,6 @@
+CREATE OR ALTER PROCEDURE Sp_GetAllStates
+AS
+BEGIN
+    SET NOCOUNT ON;
+        SELECT * FROM States
+END;
