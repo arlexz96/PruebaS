@@ -1,4 +1,5 @@
-﻿using ApiGenerico.Domain.Models;
+﻿using ApiGenerico.Domain.Entities.CustomEntities;
+using ApiGenerico.Domain.Models;
 using ApiGenerico.Domain.Models.Dto;
 using ApiGenerico.Domain.Models.Dto.Requests;
 using ApiGenerico.Domain.Models.Farma.SP;
@@ -27,6 +28,7 @@ namespace ApiGenerico.WebAPI.Controllers
         #region GET
         [HttpGet]
         [Route("GetAllTasks")]
+        [ProducesResponseType(200, Type = typeof(PagedList<TaskItem>))]
 
         public ActionResult<ResultOperation<List<TaskItem>>> GetAllTasks([FromQuery] QueryFilter entity, [FromHeader] string Authorization)
         {
@@ -83,7 +85,7 @@ namespace ApiGenerico.WebAPI.Controllers
 
         [HttpGet]
         [Route("GetTaskById")]
-        [ProducesResponseType(200, Type = typeof(List<TaskItem>))]
+        [ProducesResponseType(200, Type = typeof(PagedList<TaskItem>))]
         public ActionResult<ResultOperation<List<TaskItem>>> GetTaskById([FromQuery] int IdTask, [FromQuery] QueryFilter entity, [FromHeader] string Authorization)
         {
             try
@@ -141,6 +143,7 @@ namespace ApiGenerico.WebAPI.Controllers
         #region POST
         [HttpPost]
         [Route("CreateTask")]
+        [ProducesResponseType(200, Type = typeof(PagedList<TaskItem>))]
         public ActionResult<ResultOperation<List<TaskItem>>> CreateTask([FromBody] CreateTaskRequest CreateData, [FromHeader] string Authorization)
         {
             var tokenString = ValidateAuthorizationHeader(Authorization);
